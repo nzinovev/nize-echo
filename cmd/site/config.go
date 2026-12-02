@@ -10,6 +10,7 @@ import (
 
 // config is the server configuration, read from environment variables.
 type config struct {
+	SiteURL         string        // Optional public origin for canonical and alternate links.
 	DatabaseURL     string        // DATABASE_URL: Postgres connection string; required
 	Addr            string        // SITE_ADDR: listen address
 	LogLevel        slog.Level    // LOG_LEVEL: debug, info, warn or error
@@ -32,6 +33,14 @@ func loadConfig(getenv func(string) string) (config, error) {
 		errs = append(errs, errors.New("DATABASE_URL: required"))
 	}
 
+	if v := getenv("SITE_URL"); v != "" {
+		u, err := url.Parse(v)
+		if err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "" || u.User != nil || (u.Path != "" && u.Path != "/") || u.RawQuery != "" || u.Fragment != "" {
+			errs = append(errs, errors.New("SITE_URL: expected an http(s) origin"))
+		} else {
+			cfg.SiteURL = u.Scheme + "://" + u.Host
+		}
+	}
 	if v := getenv("SITE_ADDR"); v != "" {
 		cfg.Addr = v
 	}

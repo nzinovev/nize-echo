@@ -15,6 +15,7 @@ import (
 
 	sitehttp "github.com/nzinovev/nize-echo/internal/http"
 	"github.com/nzinovev/nize-echo/internal/store"
+	"github.com/nzinovev/nize-echo/internal/store/sqlc"
 )
 
 // version is set at build time with -ldflags "-X main.version=...".
@@ -58,6 +59,8 @@ func run(ctx context.Context, getenv func(string) string) error {
 		Handler: sitehttp.New(sitehttp.Options{
 			Logger:      logger,
 			DB:          pool,
+			Queries:     sqlc.New(pool),
+			SiteURL:     cfg.SiteURL,
 			AdminDevURL: cfg.AdminDevURL,
 		}),
 		ReadHeaderTimeout: 5 * time.Second,
