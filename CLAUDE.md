@@ -1,14 +1,10 @@
 # nize-echo
 
-Bilingual (RU/EN) personal site: a blog organized by contexts and tags, a CV, and later paid courses. One Go binary serves server-rendered public pages, the admin JSON API and the embedded React admin; Postgres holds all content. Content lives in the database, code lives in git: publishing never needs a deploy.
+Bilingual (RU/EN) engineering site for products, project case studies, technical writing, collaboration and the author's profile. The public site uses Go SSR and PostgreSQL. The React admin has its own build.
 
 ## Sources of truth
 
-- `design/Personal Site — Concept.md`: pages, behavior, content model, architecture, acceptance criteria AC-1 to AC-22.
-- `design/nize-echo — v1 Backlog.md`: tasks (IDs like F-01, C-02), their dependencies and *Done when* checks, and the shared definition of done.
-- `design/system/`: tokens, `nz-` CSS classes and components.
-
-When they disagree, the concept wins for behavior and the design system wins for looks.
+Read [AGENTS.md](AGENTS.md) to locate the private design studio, approved screens and version record. This repository owns the implementation.
 
 ## Commands
 
@@ -77,6 +73,4 @@ Before finishing a task: `make build lint test` must pass. CI runs the same targ
 
 ## UI
 
-- Read `design/system/README.md` before any UI work; component rules are in `design/system/components/`.
-- Every page or admin screen has a mockup in `design/mockups/` (index in `design/README.md`). Match its structure, classes and states; list any deviation in the PR.
-- Style only with tokens and `nz-` classes from `design/system/`. New tokens or classes go into `design/system/` first, then are copied to `web/static`.
+Public templates, locales and same-origin assets live under `web/` and are embedded in the binary. Follow the approved Night theme and `nz-` class contract. Consult the studio through AGENTS.md before changing patterns.

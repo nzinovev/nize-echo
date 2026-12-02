@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/url"
 	"time"
+
+	"github.com/nzinovev/nize-echo/internal/store/sqlc"
 )
 
 // Pinger checks that a dependency, such as the database pool, is reachable.
@@ -15,7 +17,9 @@ type Pinger interface {
 
 // Options configures the site handler.
 type Options struct {
-	Logger *slog.Logger
+	Logger  *slog.Logger
+	Queries *sqlc.Queries
+	SiteURL string
 	// DB, when set, is pinged by /healthz.
 	DB Pinger
 	// AdminDevURL, when set, proxies /admin/ to the Vite dev server.
@@ -32,7 +36,7 @@ func New(opts Options) http.Handler {
 
 	mux := http.NewServeMux()
 	mux.Handle("GET /healthz", healthz(opts.DB, logger))
-	mux.HandleFunc("GET /{$}", handleHome)
+	publicSite{q: opts.Queries, origin: opts.SiteURL, logger: logger}.register(mux)
 	if opts.AdminDevURL != nil {
 		mux.Handle("/admin/", adminDevProxy(opts.AdminDevURL, logger))
 		mux.Handle("GET /admin", http.RedirectHandler("/admin/", http.StatusMovedPermanently))
@@ -68,23 +72,3 @@ func healthz(db Pinger, logger *slog.Logger) http.Handler {
 		_, _ = w.Write([]byte("ok\n"))
 	})
 }
-
-// handleHome is a placeholder until the public layout lands in P-01.
-func handleHome(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	_, _ = w.Write([]byte(homePage))
-}
-
-const homePage = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nize-echo</title>
-</head>
-<body>
-<h1>nize-echo</h1>
-<p>Hello. The site is under construction.</p>
-</body>
-</html>
-`

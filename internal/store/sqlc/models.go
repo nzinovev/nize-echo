@@ -212,6 +212,41 @@ type PostTranslation struct {
 	SeoDescription pgtype.Text
 	CreatedAt      pgtype.Timestamptz
 	UpdatedAt      pgtype.Timestamptz
+	Visible        bool
+}
+
+type Project struct {
+	ID       int64
+	Kind     string
+	Featured bool
+	Position int32
+}
+
+type ProjectTranslation struct {
+	ProjectID int64
+	Lang      Lang
+	Slug      string
+	Title     string
+	Excerpt   string
+	BodyMd    string
+	Sections  []byte
+	Published bool
+}
+
+type PublicEntry struct {
+	ID             int64
+	Kind           string
+	Lang           Lang
+	Slug           string
+	Title          string
+	Excerpt        string
+	BodyMd         string
+	SeoTitle       string
+	SeoDescription string
+	Sections       []byte
+	Featured       bool
+	Position       int32
+	PublishAt      pgtype.Timestamptz
 }
 
 type Session struct {

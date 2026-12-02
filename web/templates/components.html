@@ -1,0 +1,22 @@
+{{define "nav"}}{{range .Nav}}<a href="{{.URL}}" {{if .Current}}aria-current="page"{{end}}>{{.Text}}</a>{{end}}{{end}}
+{{define "switch"}}<a class="nz-lang" lang="{{.Other}}" href="{{.Switch}}" aria-label="{{if eq .Other "en"}}Switch to English{{else}}Переключить на русский{{end}}">{{if eq .Other "en"}}EN{{else}}RU{{end}}</a>{{end}}
+{{define "topics"}}<ul class="nz-topics">{{range .Topics}}<li lang="en">{{.}}</li>{{end}}</ul>{{end}}
+{{define "cta"}}<aside class="nz-cta">
+<p class="nz-cta__text">{{.T.cta}}</p>
+<a class="nz-more" href="/{{.Lang}}/work/">{{.T.work}} →</a>
+</aside>{{end}}
+{{define "cards"}}{{if .Projects}}<div class="nz-grid">{{range .Projects}}<a class="nz-ctx nz-project" href="{{.URL}}">
+<span class="nz-ctx__slug">{{.Label}}</span>
+<span class="nz-ctx__title">{{.Title}}</span>
+<span class="nz-ctx__desc">{{.Excerpt}}</span>
+<span class="nz-project__arrow" aria-hidden="true">→</span>
+</a>{{end}}</div>{{else}}<p role="status">{{.T.emptyProjects}}</p>{{end}}{{end}}
+{{define "articles"}}{{range .Articles}}<article class="nz-card-list">
+<p class="nz-meta nz-meta--inline">{{.Label}} · <time datetime="{{.ISODate}}">{{.Date}}</time>
+</p>
+{{if eq $.Kind "home"}}<h3 class="nz-card-list__title">
+<a href="{{.URL}}">{{.Title}}</a>
+</h3>{{else}}<h2 class="nz-card-list__title">
+<a href="{{.URL}}">{{.Title}}</a>
+</h2>{{end}}<p class="nz-card-list__excerpt">{{.Excerpt}}</p>
+</article>{{else}}<p>{{.T.emptyWriting}}</p>{{end}}{{end}}

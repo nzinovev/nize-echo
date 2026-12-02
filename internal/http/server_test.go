@@ -99,8 +99,8 @@ func TestHealthzChecksDatabase(t *testing.T) {
 
 func TestHomeAndNotFound(t *testing.T) {
 	h := New(Options{Logger: slog.New(&logRecorder{})})
-	if res := serve(t, h, http.MethodGet, "/", nil); res.Code != http.StatusOK {
-		t.Errorf("GET / status = %d, want 200", res.Code)
+	if res := serve(t, h, http.MethodGet, "/", nil); res.Code != http.StatusFound {
+		t.Errorf("GET / status = %d, want 302", res.Code)
 	}
 	if res := serve(t, h, http.MethodGet, "/nope", nil); res.Code != http.StatusNotFound {
 		t.Errorf("GET /nope status = %d, want 404", res.Code)

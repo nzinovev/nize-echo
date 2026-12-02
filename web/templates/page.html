@@ -1,0 +1,80 @@
+{{define "page"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.SEOTitle}} — nize·echo</title>
+<meta name="description" content="{{.Description}}">
+<link rel="canonical" href="{{.Canonical}}">
+<link rel="alternate" hreflang="{{.Lang}}" href="{{.Canonical}}">
+{{if .Alternate}}<link rel="alternate" hreflang="{{.Other}}" href="{{.Alternate}}">{{end}}
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/tokens.css">
+<link rel="stylesheet" href="/static/site.css">
+<script defer src="/static/menu.js">
+</script>
+</head>
+<body class="nz-root nz-platform" data-theme="night">
+<a class="nz-skip" href="#main">{{.T.skip}}</a>
+<header class="nz-header">
+<nav class="nz-header__bar" aria-label="{{.T.nav}}">
+<a class="nz-logo" href="/{{.Lang}}/">nize·echo</a>
+<div class="nz-nav">{{template "nav" .}}{{template "switch" .}}</div>
+<div class="nz-header__mobile">{{template "switch" .}}<button id="menu-open" class="nz-iconbtn" aria-label="{{.T.open}}" aria-expanded="false" aria-controls="menu" aria-haspopup="dialog">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+<path d="M4 8h16M10 16h10"/>
+</svg>
+</button>
+</div>
+</nav>
+</header>
+<dialog id="menu" class="nz-platform-menu" aria-labelledby="menu-title">
+<div class="nz-menu__bar">
+<h2 id="menu-title">{{.T.menu}}</h2>
+<form method="dialog">
+<button class="nz-iconbtn" aria-label="{{.T.close}}" autofocus>×</button>
+</form>
+</div>
+<nav class="nz-menu__list" aria-label="{{.T.nav}}">{{template "nav" .}}</nav>
+</dialog>
+<main id="main" class="nz-container" tabindex="-1">
+{{if eq .Kind "home"}}{{template "home" .}}
+{{else}}<header class="nz-intro">
+<p class="nz-label">{{.Eyebrow}}</p>
+<h1>{{.Title}}</h1>{{if .Lead}}<p class="nz-intro__lede">{{.Lead}}</p>{{end}}</header>
+{{if .Original}}<aside class="nz-translation">
+<p>{{.T.missing}}</p>
+<a href="{{.Original}}">{{.T.original}} →</a>
+</aside>{{end}}
+{{if eq .Kind "projects"}}<nav class="nz-filters" aria-label="{{.T.filter}}">{{range .Filters}}<a href="{{.URL}}" class="nz-filter" {{if .Current}}aria-current="true"{{end}}>{{.Text}}</a>{{end}}</nav>{{template "cards" .}}
+{{else if eq .Kind "writing"}}{{template "articles" .}}
+{{else if eq .Kind "about"}}{{if .Body}}<section id="background" class="nz-section">
+<div class="nz-section-head">
+<h2>{{.T.background}}</h2>
+</div>
+<div class="nz-prose">{{.Body}}</div>
+</section>{{end}}
+<section class="nz-section">
+<div class="nz-section-head">
+<h2>{{.T.practice}}</h2>
+</div>{{template "topics" .}}</section>{{template "cta" .}}
+{{else if eq .Kind "work"}}<div class="nz-grid">{{range .Services}}<article class="nz-service">
+<h2 lang="en">{{.Text}}</h2>
+<p>{{.Description}}</p>
+</article>{{end}}</div>
+{{if or .Email .Telegram}}<section class="nz-section" id="contact">
+<div class="nz-section-head">
+<h2>{{.T.contact}}</h2>
+</div>{{if .Email}}<a class="nz-more" href="mailto:{{.Email}}">{{.Email}}</a>{{end}}{{if .Telegram}}<a class="nz-more" href="https://t.me/{{.Telegram}}">Telegram ↗</a>{{end}}</section>{{end}}
+{{else}}<div class="nz-reading">{{if .TOC}}<nav class="nz-contents" aria-label="{{.T.contents}}">
+<p class="nz-label">{{.T.contents}}</p>{{range .TOC}}<a href="#{{.ID}}">{{.Text}}</a>{{end}}</nav>{{end}}<div class="nz-prose nz-prose--numbered">{{.Body}}</div>
+</div>{{template "cta" .}}{{end}}{{end}}
+</main>
+<footer class="nz-footer">
+<div class="nz-footer__bar">
+<a class="nz-logo" href="/{{.Lang}}/">nize·echo</a>
+<a class="nz-more" href="/{{.Lang}}/about/">{{.T.about}} →</a>
+</div>
+</footer>
+</body>
+</html>{{end}}

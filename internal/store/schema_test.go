@@ -18,12 +18,13 @@ import (
 	"github.com/nzinovev/nize-echo/internal/store/storetest"
 )
 
-// v1Tables lists every table schema v1 creates; db/SCHEMA.md documents them.
-var v1Tables = []string{
+// schemaTables lists every table the migrations create; db/SCHEMA.md documents them.
+var schemaTables = []string{
 	"context_posts", "context_slug_history", "context_translations", "contexts",
 	"media", "media_alt_texts", "media_variants",
 	"page_files", "page_translations", "pages",
 	"post_slug_history", "post_tags", "post_translations", "posts",
+	"project_translations", "projects",
 	"sessions", "settings", "tag_labels", "tags", "users",
 }
 
@@ -90,8 +91,8 @@ func publicTables(t *testing.T, pool *pgxpool.Pool) []string {
 
 func TestSchemaTables(t *testing.T) {
 	pool := migrated(t)
-	if got := publicTables(t, pool); !slices.Equal(got, v1Tables) {
-		t.Errorf("tables = %v, want %v", got, v1Tables)
+	if got := publicTables(t, pool); !slices.Equal(got, schemaTables) {
+		t.Errorf("tables = %v, want %v", got, schemaTables)
 	}
 }
 
@@ -251,7 +252,7 @@ func TestSchemaDownUp(t *testing.T) {
 	if _, err := provider.Up(ctx); err != nil {
 		t.Fatalf("Up after down: %v", err)
 	}
-	if got := publicTables(t, pool); !slices.Equal(got, v1Tables) {
-		t.Errorf("tables after up = %v, want %v", got, v1Tables)
+	if got := publicTables(t, pool); !slices.Equal(got, schemaTables) {
+		t.Errorf("tables after up = %v, want %v", got, schemaTables)
 	}
 }

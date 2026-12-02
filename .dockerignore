@@ -7,3 +7,7 @@ design
 admin/node_modules
 admin/dist
 .env
+AGENTS.md
+CLAUDE.md
+docs
+README.md

@@ -1,0 +1,24 @@
+{{define "home"}}<div class="nz-opening">
+<header class="nz-intro">
+<p class="nz-label">{{.T.author}} / Software Engineering</p>
+<h1>{{if .CustomTitle}}{{.Title}}{{else}}{{.T.hero}}<br>{{.T.heroJoin}} <em>{{.T.heroEnd}}</em>{{end}}</h1>
+<p class="nz-intro__lede">{{.Lead}}</p>
+</header>
+<aside class="nz-contents">
+<h2 class="nz-label">{{.T.onPage}}</h2>{{range .Sections}}<a href="#{{.ID}}">{{.Text}}<span aria-hidden="true">↓</span>
+</a>{{end}}</aside>
+</div>
+<section class="nz-section" id="featured">
+<div class="nz-section-head">
+<h2>{{.T.featured}}</h2>
+<a class="nz-more" href="/{{.Lang}}/projects/">{{.T.allProjects}} →</a>
+</div>{{template "cards" .}}</section>
+<section class="nz-section" id="latest">
+<div class="nz-section-head">
+<h2>{{.T.latest}}</h2>
+<a class="nz-more" href="/{{.Lang}}/writing/">{{.T.allWriting}} →</a>
+</div>{{template "articles" .}}</section>
+<section class="nz-section" id="expertise">
+<div class="nz-section-head">
+<h2>{{.T.expertise}}</h2>
+</div>{{template "topics" .}}</section>{{template "cta" .}}{{end}}
