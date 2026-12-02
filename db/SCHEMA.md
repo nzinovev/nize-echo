@@ -40,3 +40,11 @@ Public queries filter `status = 'published' AND publish_at <= now()`, so a sched
 - Media referenced by a post cover, a context cover or a page file can't be deleted: the foreign keys have no `ON DELETE` action.
 - Order columns (`contexts.position`, `context_posts.position`) are unique and deferred, so a reorder can swap positions inside one transaction.
 - Deleting a parent row cascades to its translations, links and slug history; deleting a post or tag never deletes the other side of `post_tags`.
+
+## Public website v2
+
+`projects` holds the language-independent type (product, case or experiment), featured flag and sort position. `project_translations` holds each localized slug, summary, Markdown detail and publication flag. The optional Markdown introduction lives in `body_md`. In `sections`, store Markdown strings keyed by `need`, `workflow` and `availability` for products, or `context`, `decision` and `outcome` for cases. The public renderer supplies localized section headings in that order. Experiments use free-form Markdown. The public reading view builds its contents from those headings.
+
+`public_entries` exposes only published project translations and visible translations of published, due posts. A slug on the other language is resolved by entity identity. Drafts and scheduled content never enter the index or alternate-language links. The homepage selects up to two featured projects and three recent articles.
+
+Use translated `pages` rows keyed `home`, `about` and `work` for approved copy. Their title and SEO columns override interface defaults. The `intro` field in `fields` holds a short introduction, `about.body_md` holds the biography and `work.fields` supports `email` and `telegram` (username). Supply only confirmed contact channels. An empty database renders the localized shell and empty indexes.
