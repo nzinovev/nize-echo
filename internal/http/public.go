@@ -89,20 +89,9 @@ func (site publicSite) register(mux *http.ServeMux) {
 	}
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(assets)))
 	mux.HandleFunc("GET /{$}", redirectToLanguage)
-	for _, suffix := range []string{"", "/{$}"} {
-		mux.HandleFunc("GET /posts/{slug}"+suffix, func(w http.ResponseWriter, r *http.Request) {
-			site.redirectArticle(w, r, "ru", jekyllSlugs[r.PathValue("slug")])
-		})
-	}
 	for _, lang := range []string{"ru", "en"} {
 		for _, kind := range []string{"home", "projects", "writing", "about", "work"} {
 			mux.HandleFunc("GET "+pagePath(lang, kind, "")+"{$}", site.handler(lang, kind))
-		}
-		for _, suffix := range []string{"", "/{$}"} {
-			mux.HandleFunc("GET /"+lang+"/blog/{slug}"+suffix, func(w http.ResponseWriter, r *http.Request) { site.redirectArticle(w, r, lang, r.PathValue("slug")) })
-			mux.HandleFunc("GET /"+lang+"/blog"+suffix, func(w http.ResponseWriter, r *http.Request) {
-				redirectPublic(w, r, pagePath(lang, "writing", ""), http.StatusMovedPermanently)
-			})
 		}
 		for _, kind := range []string{"product", "case", "experiment", "article"} {
 			mux.HandleFunc("GET "+pagePath(lang, kind, "")+"{slug}/{$}", site.handler(lang, kind))
@@ -116,10 +105,6 @@ func (site publicSite) handler(lang, kind string) http.HandlerFunc {
 		p := newPublicPage(lang, kind, slug)
 		err := site.populate(r, &p, slug)
 		if errors.Is(err, pgx.ErrNoRows) {
-			if kind == "article" {
-				site.redirectArticle(w, r, lang, slug)
-				return
-			}
 			http.NotFound(w, r)
 			return
 		}

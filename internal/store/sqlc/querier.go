@@ -12,7 +12,6 @@ type Querier interface {
 	// CountUsers tells whether the admin still has to be seeded on first start.
 	CountUsers(ctx context.Context) (int64, error)
 	ListPublicEntries(ctx context.Context, arg ListPublicEntriesParams) ([]ListPublicEntriesRow, error)
-	PublicArticleRedirect(ctx context.Context, arg PublicArticleRedirectParams) (string, error)
 	PublicEntry(ctx context.Context, arg PublicEntryParams) (PublicEntryRow, error)
 	PublicPage(ctx context.Context, arg PublicPageParams) (PublicPageRow, error)
 }

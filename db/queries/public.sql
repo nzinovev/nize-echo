@@ -19,13 +19,3 @@ SELECT t.title, t.body_md, t.fields, coalesce(t.seo_title,'') AS seo_title,
        coalesce(t.seo_description,'') AS seo_description
 FROM page_translations t JOIN pages p ON p.id=t.page_id
 WHERE p.key=sqlc.arg(page_key) AND t.lang=sqlc.arg(locale);
-
--- name: PublicArticleRedirect :one
-SELECT e.slug FROM public_entries e
-WHERE e.kind = 'article' AND e.lang = sqlc.arg(locale)
-  AND (e.slug = sqlc.arg(old_slug) OR e.id = (
-    SELECT h.post_id FROM post_slug_history h
-    WHERE h.lang = e.lang AND h.slug = sqlc.arg(old_slug)
-  ))
-ORDER BY (e.slug = sqlc.arg(old_slug)) DESC
-LIMIT 1;

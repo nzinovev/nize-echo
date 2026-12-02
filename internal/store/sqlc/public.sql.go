@@ -69,29 +69,6 @@ func (q *Queries) ListPublicEntries(ctx context.Context, arg ListPublicEntriesPa
 	return items, nil
 }
 
-const publicArticleRedirect = `-- name: PublicArticleRedirect :one
-SELECT e.slug FROM public_entries e
-WHERE e.kind = 'article' AND e.lang = $1
-  AND (e.slug = $2 OR e.id = (
-    SELECT h.post_id FROM post_slug_history h
-    WHERE h.lang = e.lang AND h.slug = $2
-  ))
-ORDER BY (e.slug = $2) DESC
-LIMIT 1
-`
-
-type PublicArticleRedirectParams struct {
-	Locale  Lang
-	OldSlug string
-}
-
-func (q *Queries) PublicArticleRedirect(ctx context.Context, arg PublicArticleRedirectParams) (string, error) {
-	row := q.db.QueryRow(ctx, publicArticleRedirect, arg.Locale, arg.OldSlug)
-	var slug string
-	err := row.Scan(&slug)
-	return slug, err
-}
-
 const publicEntry = `-- name: PublicEntry :one
 SELECT e.kind, e.slug, e.title, e.excerpt, e.body_md, e.sections, e.seo_title, e.seo_description,
        coalesce(other.slug,'')::text AS other_slug

@@ -13,14 +13,3 @@ Project and post detail routes appear as their translations are published. See [
 Run `make build lint test`. With a local Postgres running, use `TEST_DATABASE_REQUIRED=1 make test` to require database integration coverage. Run `make image` for the production build with the repository's Node and Go versions.
 
 See [AGENTS.md](AGENTS.md) for design provenance and [CLAUDE.md](CLAUDE.md) for engineering conventions.
-
-## Previous article URLs
-
-The Go server redirects `/{lang}/blog/{slug}` and historical slugs recorded in `post_slug_history` to the current address of the published translation. During import, assign these Russian slugs or record them in the slug history:
-
-| Jekyll path | Russian import slug |
-| --- | --- |
-| `/posts/Spring-DI-and-IoC/` | `spring-di-and-ioc` |
-| `/posts/DBUI-configuration-in-LazyVim/` | `dbui-configuration-in-lazyvim` |
-
-If the public hostname changes, configure redirects on the old host during cutover. The redirects on the Go server take effect on requests that reach it.
