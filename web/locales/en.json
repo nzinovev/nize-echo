@@ -1,0 +1,15 @@
+{
+  "home":"Home", "projects":"Projects", "writing":"Writing", "about":"About", "work":"Work with me",
+  "hero":"Engineering systems", "heroJoin":"and", "heroEnd":"products.", "homeLead":"Nikita’s independent products, engineering case studies and technical writing.",
+  "projectsLead":"Independent products, engineering cases and experiments.", "writingLead":"Notes on software engineering and architectural decisions.",
+  "workLead":"Get in touch to discuss a technical decision, a prototype or a specific architecture question.", "aboutLead":"Software engineering, architecture and product building.",
+  "author":"Nikita", "featured":"Featured projects", "latest":"Latest writing", "expertise":"Expertise", "practice":"Areas of practice",
+  "allProjects":"All projects", "allWriting":"All writing", "all":"All", "product":"Product", "case":"Engineering case", "experiment":"Experiment",
+  "products":"Products", "cases":"Cases", "experiments":"Experiments", "article":"Article", "emptyProjects":"No projects here yet.", "emptyWriting":"No publications yet.",
+  "onPage":"On this page", "contents":"Contents", "cta":"Would you like to discuss a similar engineering problem?", "contact":"Discuss a project", "background":"Background",
+  "architecture":"Review service boundaries, data models and technical constraints.", "automation":"Identify work worth automating and evaluate model outputs.",
+  "consulting":"Get a second opinion on architecture or a plan for technical change.", "prototype":"Test an idea with a minimal working scenario.",
+  "skip":"Skip to content", "nav":"Main navigation", "menu":"Menu", "open":"Open menu", "close":"Close menu", "filter":"Project type",
+  "missing":"This material is currently available only in Russian.", "original":"Read the original in Russian",
+  "need":"User need", "workflow":"How it works", "availability":"Availability", "context":"Context", "decision":"Decision", "outcome":"Outcome and limits"
+}
